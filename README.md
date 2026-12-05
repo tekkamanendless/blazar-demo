@@ -1,2 +1,6 @@
 # blazar-demo
-This is a demo for go-app-blazar.
+A demo of [github.com/go-app-blazar](https://github.com/go-app-blazar).
+
+# Published Online
+This tool is published online here:
+https://blazar-demo.github.tekkamanendless.net
