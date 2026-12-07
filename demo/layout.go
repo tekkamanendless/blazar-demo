@@ -1,0 +1,55 @@
+package demo
+
+import (
+	"context"
+	"log/slog"
+
+	"github.com/go-app-blazar/blazar/blazar"
+	"github.com/go-app-blazar/router"
+	"github.com/go-app-blazar/tabler-font"
+	"github.com/maxence-charriere/go-app/v11/pkg/app"
+)
+
+type Layout struct {
+	app.Compo
+	router.RouterViewComponent
+}
+
+var _ router.RouterViewInterface = (*Layout)(nil)
+var _ app.Mounter = (*Layout)(nil)
+
+func (c *Layout) OnMount(ctx app.Context) {
+	slog.InfoContext(ctx.Context, "Layout: OnMount")
+}
+
+func (c *Layout) OnNav(ctx app.Context) {
+	slog.InfoContext(ctx.Context, "Layout: OnNav", "url", ctx.Page().URL())
+}
+
+func (c *Layout) Render() app.UI {
+	slog.InfoContext(context.TODO(), "Layout: Render")
+
+	mainLayout := blazar.MainLayout().
+		HeadlineText("Blazar Demo").
+		DrawerBody(
+			blazar.Item().
+				Icon(tabler.IconOutlineHome).
+				Label("Home").
+				To("/"),
+			blazar.Item().
+				Icon(tabler.IconOutlineUser).
+				Label("Login 1").
+				To("/login-1"),
+			blazar.Item().
+				Icon(tabler.IconOutlineUser).
+				Label("Login 2").
+				To("/login-2"),
+			blazar.Item().
+				Icon(tabler.IconOutlineUser).
+				Label("Login 3").
+				To("/login-3"),
+		)
+	mainLayout.SetRouterView(c.RouterView())
+
+	return mainLayout
+}

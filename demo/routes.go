@@ -1,7 +1,6 @@
 package demo
 
 import (
-	"github.com/go-app-blazar/blazar/blazar"
 	"github.com/go-app-blazar/router"
 	"github.com/maxence-charriere/go-app/v11/pkg/app"
 )
@@ -11,14 +10,31 @@ func Routes() []router.Route {
 		{
 			Path: "/",
 			Component: func() app.Composer {
-				return blazar.MainLayout().
-					HeadlineText("Shared Contacts for Google Workspace")
+				return &Layout{}
 			},
 			Children: []router.Route{
 				{
 					Path: "/",
 					Component: func() app.Composer {
 						return &IndexPage{}
+					},
+				},
+				{
+					Path: "/login-1",
+					Component: func() app.Composer {
+						return &Login1Page{}
+					},
+				},
+				{
+					Path: "/login-2",
+					Component: func() app.Composer {
+						return &Login2Page{}
+					},
+				},
+				{
+					Path: "/login-3",
+					Component: func() app.Composer {
+						return &Login3Page{}
 					},
 				},
 			},
