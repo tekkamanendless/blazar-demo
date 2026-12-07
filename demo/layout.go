@@ -38,6 +38,10 @@ func (c *Layout) Render() app.UI {
 				To("/"),
 			blazar.Item().
 				Icon(tabler.IconOutlineUser).
+				Label("Login 0").
+				To("/login-0"),
+			blazar.Item().
+				Icon(tabler.IconOutlineUser).
 				Label("Login 1").
 				To("/login-1"),
 			blazar.Item().

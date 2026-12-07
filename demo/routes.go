@@ -20,6 +20,12 @@ func Routes() []router.Route {
 					},
 				},
 				{
+					Path: "/login-0",
+					Component: func() app.Composer {
+						return &Login0Page{}
+					},
+				},
+				{
 					Path: "/login-1",
 					Component: func() app.Composer {
 						return &Login1Page{}

@@ -29,7 +29,11 @@ func (c *Login1Page) Render() app.UI {
 		Body(
 			blazar.Snackbar().
 				Observe("snackbar-message"),
-			app.P().Text("This simulates a simple login page, where the login button is always present."),
+			app.P().Body(
+				app.Text("This simulates a simple login page, where the login button is always present."),
+				app.Text(" "),
+				app.Text("The onclick handler sets loggingIn and then does the rest of the work in an async function."),
+			),
 			blazar.Card().
 				Body(
 					Stats().Values(
