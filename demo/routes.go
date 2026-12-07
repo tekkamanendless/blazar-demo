@@ -37,6 +37,12 @@ func Routes() []router.Route {
 						return &Login3Page{}
 					},
 				},
+				{
+					Path: "/login-4",
+					Component: func() app.Composer {
+						return &Login4Page{}
+					},
+				},
 			},
 		},
 	}

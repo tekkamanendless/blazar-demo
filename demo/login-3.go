@@ -71,7 +71,6 @@ func (c *Login3Page) Render() app.UI {
 									blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Good().Text("Login complete"))
 
 									ctx.Dispatch(func(ctx app.Context) {
-										//c.loggingIn = false
 										c.loggedIn = true
 									})
 								})
@@ -114,7 +113,6 @@ func (c *Login3Page) Render() app.UI {
 									blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Good().Text("Login complete"))
 
 									ctx.Dispatch(func(ctx app.Context) {
-										//c.loggingIn = false
 										c.loggedIn = true
 									})
 								})
