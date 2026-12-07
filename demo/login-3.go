@@ -1,7 +1,6 @@
 package demo
 
 import (
-	"fmt"
 	"log/slog"
 	"time"
 
@@ -39,21 +38,15 @@ func (c *Login3Page) Render() app.UI {
 			),
 			blazar.Card().
 				Body(
-					app.Table().
-						Body(
-							app.Tr().
-								Body(
-									app.Td().Text("loggingIn"),
-									app.Td().Text(fmt.Sprintf("%t", c.loggingIn)),
-								),
-							app.Tr().
-								Body(
-									app.Td().Text("loggedIn"),
-									app.Td().Text(fmt.Sprintf("%t", c.loggedIn)),
-								),
-						),
+					Stats().Values(
+						map[string]any{
+							"loggingIn": c.loggingIn,
+							"loggedIn":  c.loggedIn,
+						},
+					),
 				),
 			blazar.Card().
+				HeadlineText("Blazar").
 				Body(
 					app.If(c.loggingIn, func() app.UI {
 						return app.Div().
@@ -96,6 +89,7 @@ func (c *Login3Page) Render() app.UI {
 					}),
 				),
 			blazar.Card().
+				HeadlineText("Go-App").
 				Body(
 					app.If(c.loggingIn, func() app.UI {
 						return app.Div().

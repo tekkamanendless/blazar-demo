@@ -1,7 +1,6 @@
 package demo
 
 import (
-	"fmt"
 	"log/slog"
 	"time"
 
@@ -33,21 +32,15 @@ func (c *Login1Page) Render() app.UI {
 			app.P().Text("This simulates a simple login page, where the login button is always present."),
 			blazar.Card().
 				Body(
-					app.Table().
-						Body(
-							app.Tr().
-								Body(
-									app.Td().Text("loggingIn"),
-									app.Td().Text(fmt.Sprintf("%t", c.loggingIn)),
-								),
-							app.Tr().
-								Body(
-									app.Td().Text("loggedIn"),
-									app.Td().Text(fmt.Sprintf("%t", c.loggedIn)),
-								),
-						),
+					Stats().Values(
+						map[string]any{
+							"loggingIn": c.loggingIn,
+							"loggedIn":  c.loggedIn,
+						},
+					),
 				),
 			blazar.Card().
+				HeadlineText("Blazar").
 				Body(
 					blazar.Button().
 						Label("Login").
@@ -81,6 +74,7 @@ func (c *Login1Page) Render() app.UI {
 						}),
 				),
 			blazar.Card().
+				HeadlineText("Go-App").
 				Body(
 					app.Button().
 						Text("Login").
