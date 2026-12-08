@@ -2,7 +2,6 @@ package demo
 
 import (
 	"log/slog"
-	"time"
 
 	"github.com/go-app-blazar/blazar/blazar"
 	"github.com/go-app-blazar/blazar/htmlevent"
@@ -12,8 +11,7 @@ import (
 type Login4Page struct {
 	app.Compo
 
-	loggingIn bool
-	loggedIn  bool
+	LoginSystem2
 }
 
 func (c *Login4Page) OnMount(ctx app.Context) {
@@ -31,28 +29,14 @@ func (c *Login4Page) actionLogin(ctx app.Context, action app.Action) {
 	slog.InfoContext(ctx.Context, "Login4Page: actionLogin")
 	blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Text("Login action started"))
 
-	c.loggingIn = true
-	ctx.Async(func() {
-		defer func() {
-			ctx.Dispatch(func(ctx app.Context) {
-				c.loggingIn = false
-			})
-		}()
-
-		time.Sleep(5 * time.Second)
-		blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Good().Text("Login complete"))
-
-		ctx.Dispatch(func(ctx app.Context) {
-			c.loggedIn = true
-		})
-	})
+	c.login(ctx)
 }
 
 func (c *Login4Page) actionLogout(ctx app.Context, action app.Action) {
 	slog.InfoContext(ctx.Context, "Login4Page: actionLogout")
 	blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Text("Logout action started"))
 
-	c.loggedIn = false
+	c.logout(ctx)
 }
 
 func (c *Login4Page) Render() app.UI {
@@ -69,12 +53,7 @@ func (c *Login4Page) Render() app.UI {
 			),
 			blazar.Card().
 				Body(
-					Stats().Values(
-						map[string]any{
-							"loggingIn": c.loggingIn,
-							"loggedIn":  c.loggedIn,
-						},
-					),
+					Stats().Values(c.stats()),
 				),
 			blazar.Card().
 				HeadlineText("Blazar").

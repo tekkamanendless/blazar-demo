@@ -2,7 +2,6 @@ package demo
 
 import (
 	"log/slog"
-	"time"
 
 	"github.com/go-app-blazar/blazar/blazar"
 	"github.com/go-app-blazar/blazar/htmlevent"
@@ -12,8 +11,7 @@ import (
 type Login0Page struct {
 	app.Compo
 
-	loggingIn bool
-	loggedIn  bool
+	LoginSystem1
 }
 
 func (c *Login0Page) OnMount(ctx app.Context) {
@@ -38,12 +36,7 @@ func (c *Login0Page) Render() app.UI {
 			),
 			blazar.Card().
 				Body(
-					Stats().Values(
-						map[string]any{
-							"loggingIn": c.loggingIn,
-							"loggedIn":  c.loggedIn,
-						},
-					),
+					Stats().Values(c.stats()),
 				),
 			blazar.Card().
 				HeadlineText("Blazar").
@@ -55,16 +48,7 @@ func (c *Login0Page) Render() app.UI {
 							slog.InfoContext(ctx.Context, "Login0Page: Login button clicked")
 							blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Text("Login button clicked"))
 
-							c.loggingIn = true
-
-							defer func() {
-								c.loggingIn = false
-							}()
-
-							time.Sleep(5 * time.Second)
-							blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Good().Text("Login complete"))
-
-							c.loggedIn = true
+							c.login(ctx)
 						}),
 					blazar.Button().
 						Label("Logout").
@@ -73,7 +57,7 @@ func (c *Login0Page) Render() app.UI {
 							slog.InfoContext(ctx.Context, "Login0Page: Logout button clicked")
 							blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Text("Logout button clicked"))
 
-							c.loggedIn = false
+							c.logout(ctx)
 						}),
 				),
 			blazar.Card().
@@ -86,16 +70,7 @@ func (c *Login0Page) Render() app.UI {
 							slog.InfoContext(ctx.Context, "Login0Page: Login button clicked")
 							blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Text("Login button clicked"))
 
-							c.loggingIn = true
-
-							defer func() {
-								c.loggingIn = false
-							}()
-
-							time.Sleep(5 * time.Second)
-							blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Good().Text("Login complete"))
-
-							c.loggedIn = true
+							c.login(ctx)
 						}),
 					app.Button().
 						Text("Logout").
@@ -104,7 +79,7 @@ func (c *Login0Page) Render() app.UI {
 							slog.InfoContext(ctx.Context, "Login0Page: Logout button clicked")
 							blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Text("Logout button clicked"))
 
-							c.loggedIn = false
+							c.logout(ctx)
 						}),
 				),
 		)
