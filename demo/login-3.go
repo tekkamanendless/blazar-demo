@@ -61,11 +61,11 @@ func (c *Login3Page) Render() app.UI {
 
 								c.loggingIn = true
 								ctx.Async(func() {
-									ctx.Defer(func(ctx app.Context) {
-										c.loggingIn = false
-
-										ctx.Update()
-									})
+									defer func() {
+										ctx.Dispatch(func(ctx app.Context) {
+											c.loggingIn = false
+										})
+									}()
 
 									time.Sleep(5 * time.Second)
 									blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Good().Text("Login complete"))
@@ -103,11 +103,11 @@ func (c *Login3Page) Render() app.UI {
 
 								c.loggingIn = true
 								ctx.Async(func() {
-									ctx.Defer(func(ctx app.Context) {
-										c.loggingIn = false
-
-										ctx.Update()
-									})
+									defer func() {
+										ctx.Dispatch(func(ctx app.Context) {
+											c.loggingIn = false
+										})
+									}()
 
 									time.Sleep(5 * time.Second)
 									blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Good().Text("Login complete"))
