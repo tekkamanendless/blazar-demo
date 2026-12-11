@@ -73,6 +73,18 @@ func Routes() []router.Route {
 						return &Sort4Page{}
 					},
 				},
+				{
+					Path: "/sort-5",
+					Component: func() app.Composer {
+						return &Sort5Page{}
+					},
+				},
+				{
+					Path: "/sort-6",
+					Component: func() app.Composer {
+						return &Sort6Page{}
+					},
+				},
 			},
 		},
 	}

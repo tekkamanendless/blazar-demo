@@ -72,6 +72,14 @@ func (c *Layout) Render() app.UI {
 				Icon(tabler.IconOutlineArrowsSort).
 				Label("Sort 4").
 				To("/sort-4"),
+			blazar.Item().
+				Icon(tabler.IconOutlineArrowsSort).
+				Label("Sort 5").
+				To("/sort-5"),
+			blazar.Item().
+				Icon(tabler.IconOutlineArrowsSort).
+				Label("Sort 6").
+				To("/sort-6"),
 		)
 	mainLayout.SetRouterView(c.RouterView())
 
