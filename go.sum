@@ -1,7 +1,7 @@
 github.com/go-app-blazar/appvalue v0.1.1 h1:WqaNCx1bbdvPUJ2j+LqIJH/FDurmqxUrKyVnjkDPXSw=
 github.com/go-app-blazar/appvalue v0.1.1/go.mod h1:j+4uEiA6diM6WSMmPXgVQM5PkHtdrGE/GkjoYYHv++o=
-github.com/go-app-blazar/blazar v0.5.8 h1:CMnrF33CgNigffhTjkIAPn5092LATU2LGtnrozDpxxs=
-github.com/go-app-blazar/blazar v0.5.8/go.mod h1:qzIu6g72EhaYVs5sEL5f/4ZixrlwNhcJ+c5Zfj5EGZQ=
+github.com/go-app-blazar/blazar v0.5.10 h1:zA80Hww1AZ5LVcoyf1qst4L3YwZJBjKEI/pORQG/tws=
+github.com/go-app-blazar/blazar v0.5.10/go.mod h1:qzIu6g72EhaYVs5sEL5f/4ZixrlwNhcJ+c5Zfj5EGZQ=
 github.com/go-app-blazar/googleoauthjs v0.1.1 h1:m+qtiU5en+o/MNRrWH6JBCd/RuBCkq188hqmUYb7PkQ=
 github.com/go-app-blazar/googleoauthjs v0.1.1/go.mod h1:Tk8g+P4Bk6vKtCOnKk5Mlv556PAM51GzSfTEaH+ece0=
 github.com/go-app-blazar/router v0.1.2 h1:dKy+a3MZqKG/GNQ+Dg/3wcEVoIy4x4qwgdph02OvIOU=
