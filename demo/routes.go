@@ -9,7 +9,7 @@ func Routes() []router.Route {
 	return []router.Route{
 		{
 			Path: "/",
-			Component: func() app.Composer {
+			Layout: func() router.Layout {
 				return &Layout{}
 			},
 			Children: []router.Route{
@@ -17,12 +17,6 @@ func Routes() []router.Route {
 					Path: "/",
 					Component: func() app.Composer {
 						return &IndexPage{}
-					},
-				},
-				{
-					Path: "/login-0",
-					Component: func() app.Composer {
-						return &Login0Page{}
 					},
 				},
 				{
@@ -47,6 +41,12 @@ func Routes() []router.Route {
 					Path: "/login-4",
 					Component: func() app.Composer {
 						return &Login4Page{}
+					},
+				},
+				{
+					Path: "/login-5",
+					Component: func() app.Composer {
+						return &Login5Page{}
 					},
 				},
 				{
@@ -83,6 +83,12 @@ func Routes() []router.Route {
 					Path: "/sort-6",
 					Component: func() app.Composer {
 						return &Sort6Page{}
+					},
+				},
+				{
+					Path: "/sort-7",
+					Component: func() app.Composer {
+						return &Sort7Page{}
 					},
 				},
 			},

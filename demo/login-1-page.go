@@ -11,7 +11,7 @@ import (
 type Login1Page struct {
 	app.Compo
 
-	LoginSystem2
+	loginSystem1
 }
 
 func (c *Login1Page) OnMount(ctx app.Context) {
@@ -27,10 +27,13 @@ func (c *Login1Page) Render() app.UI {
 		Body(
 			blazar.Snackbar().
 				Observe("snackbar-message"),
+			app.H1().Text("Login 1"),
 			app.P().Body(
 				app.Text("This simulates a simple login page, where the login button is always present."),
 				app.Text(" "),
-				app.Text("The onclick handler sets loggingIn and then does the rest of the work in an async function."),
+				app.Text("Because everything happens in the onclick handler directly, loggingIn is never actually changed as far as the UI is concerned."),
+				app.Text(" "),
+				app.Text("The snackbars are also not displayed for the same reason."),
 			),
 			blazar.Card().
 				Body(

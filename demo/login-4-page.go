@@ -11,32 +11,15 @@ import (
 type Login4Page struct {
 	app.Compo
 
-	LoginSystem2
+	loginSystem2
 }
 
 func (c *Login4Page) OnMount(ctx app.Context) {
 	slog.InfoContext(ctx.Context, "Login4Page: OnMount")
-
-	ctx.Handle("login", c.actionLogin)
-	ctx.Handle("logout", c.actionLogout)
 }
 
 func (c *Login4Page) OnNav(ctx app.Context) {
 	slog.InfoContext(ctx.Context, "Login4Page: OnNav")
-}
-
-func (c *Login4Page) actionLogin(ctx app.Context, action app.Action) {
-	slog.InfoContext(ctx.Context, "Login4Page: actionLogin")
-	blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Text("Login action started"))
-
-	c.login(ctx)
-}
-
-func (c *Login4Page) actionLogout(ctx app.Context, action app.Action) {
-	slog.InfoContext(ctx.Context, "Login4Page: actionLogout")
-	blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Text("Logout action started"))
-
-	c.logout(ctx)
 }
 
 func (c *Login4Page) Render() app.UI {
@@ -44,12 +27,13 @@ func (c *Login4Page) Render() app.UI {
 		Body(
 			blazar.Snackbar().
 				Observe("snackbar-message"),
+			app.H1().Text("Login 4"),
 			app.P().Body(
 				app.Text("This simulates a simple login page, where the login button disappears upon login."),
 				app.Text(" "),
-				app.Text("This uses actions to move all logic to the page."),
+				app.Text("This BREAKS because the app.Context is invalidated after loggingIn is set to true because the login button is removed."),
 				app.Text(" "),
-				app.Text("The buttons just trigger the actions."),
+				app.Text("The final ctx.Dispatch that sets loggedIn to true is never called because the context is invalid."),
 			),
 			blazar.Card().
 				Body(
@@ -69,7 +53,7 @@ func (c *Login4Page) Render() app.UI {
 								slog.InfoContext(ctx.Context, "Login4Page: Login button clicked")
 								blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Text("Login button clicked"))
 
-								ctx.NewAction("login")
+								c.login(ctx)
 							})
 					}).Else(func() app.UI {
 						return blazar.Button().
@@ -79,7 +63,7 @@ func (c *Login4Page) Render() app.UI {
 								slog.InfoContext(ctx.Context, "Login4Page: Logout button clicked")
 								blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Text("Logout button clicked"))
 
-								ctx.NewAction("logout")
+								c.logout(ctx)
 							})
 					}),
 				),
@@ -97,7 +81,7 @@ func (c *Login4Page) Render() app.UI {
 								slog.InfoContext(ctx.Context, "Login4Page: Login button clicked")
 								blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Text("Login button clicked"))
 
-								ctx.NewAction("login")
+								c.login(ctx)
 							})
 					}).Else(func() app.UI {
 						return app.Button().
@@ -107,7 +91,7 @@ func (c *Login4Page) Render() app.UI {
 								slog.InfoContext(ctx.Context, "Login4Page: Logout button clicked")
 								blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Text("Logout button clicked"))
 
-								ctx.NewAction("logout")
+								c.logout(ctx)
 							})
 					}),
 				),

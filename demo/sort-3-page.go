@@ -11,7 +11,7 @@ import (
 type Sort3Page struct {
 	app.Compo
 
-	SortSystem1
+	sortSystem1
 }
 
 func (c *Sort3Page) OnMount(ctx app.Context) {
@@ -31,6 +31,7 @@ func (c *Sort3Page) Render() app.UI {
 		Body(
 			blazar.Snackbar().
 				Observe("snackbar-message"),
+			app.H1().Text("Sort 3"),
 			app.P().Body(
 				app.Text("This a list of items that can be sorted."),
 				app.Text(" "),

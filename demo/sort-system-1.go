@@ -5,12 +5,12 @@ import (
 	"sort"
 )
 
-type SortSystem1 struct {
+type sortSystem1 struct {
 	items         []string
 	sortDirection string
 }
 
-func (s *SortSystem1) getItems() []string {
+func (s *sortSystem1) getItems() []string {
 	return []string{
 		"Monkey D Luffy",
 		"Roronoa Zoro",
@@ -25,7 +25,7 @@ func (s *SortSystem1) getItems() []string {
 	}
 }
 
-func (s *SortSystem1) sortItems() {
+func (s *sortSystem1) sortItems() {
 	switch s.sortDirection {
 	case "ascending":
 		sort.Strings(s.items)
@@ -35,7 +35,7 @@ func (s *SortSystem1) sortItems() {
 	}
 }
 
-func (s *SortSystem1) stats() map[string]any {
+func (s *sortSystem1) stats() map[string]any {
 	return map[string]any{
 		"items":         len(s.items),
 		"sortDirection": s.sortDirection,

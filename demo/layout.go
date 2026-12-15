@@ -12,10 +12,10 @@ import (
 
 type Layout struct {
 	app.Compo
-	router.RouterViewComponent
+	router.LayoutComponent
 }
 
-var _ router.RouterViewInterface = (*Layout)(nil)
+var _ router.Layout = (*Layout)(nil)
 var _ app.Mounter = (*Layout)(nil)
 
 func (c *Layout) OnMount(ctx app.Context) {
@@ -38,10 +38,6 @@ func (c *Layout) Render() app.UI {
 				To("/"),
 			blazar.Item().
 				Icon(tabler.IconOutlineUser).
-				Label("Login 0").
-				To("/login-0"),
-			blazar.Item().
-				Icon(tabler.IconOutlineUser).
 				Label("Login 1").
 				To("/login-1"),
 			blazar.Item().
@@ -56,6 +52,10 @@ func (c *Layout) Render() app.UI {
 				Icon(tabler.IconOutlineUser).
 				Label("Login 4").
 				To("/login-4"),
+			blazar.Item().
+				Icon(tabler.IconOutlineUser).
+				Label("Login 5").
+				To("/login-5"),
 			blazar.Item().
 				Icon(tabler.IconOutlineArrowsSort).
 				Label("Sort 1").
@@ -80,8 +80,12 @@ func (c *Layout) Render() app.UI {
 				Icon(tabler.IconOutlineArrowsSort).
 				Label("Sort 6").
 				To("/sort-6"),
-		)
-	mainLayout.SetRouterView(c.RouterView())
+			blazar.Item().
+				Icon(tabler.IconOutlineArrowsSort).
+				Label("Sort 7").
+				To("/sort-7"),
+		).
+		Body(c.LayoutView())
 
 	return mainLayout
 }

@@ -11,7 +11,7 @@ import (
 type Sort5Page struct {
 	app.Compo
 
-	SortSystem1
+	sortSystem1
 }
 
 func (c *Sort5Page) OnMount(ctx app.Context) {
@@ -31,14 +31,15 @@ func (c *Sort5Page) Render() app.UI {
 		Body(
 			blazar.Snackbar().
 				Observe("snackbar-message"),
+			app.H1().Text("Sort 5"),
 			app.P().Body(
 				app.Text("This a list of items that can be sorted."),
 				app.Text(" "),
 				app.Text("Each item gets a button with an onclick hander that uses a closure on a copy of the item."),
 				app.Text(" "),
-				app.Text("Due to the underlying implementation, the Blazar buttons work as you'd expect."),
+				app.Text("The wrapped buttons do not sort at all because they use private fields to store their information (which should be used for state, not data)."),
 				app.Text(" "),
-				app.Text("However, the Go-App buttons retain the original sort order's onclick handlers, regardless of the sort direction."),
+				app.Text("The Go-App buttons retain the original sort order's onclick handlers, regardless of the sort direction."),
 			),
 			blazar.Card().
 				Body(
