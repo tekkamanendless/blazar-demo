@@ -36,12 +36,14 @@ func (c *SublayoutItemIDPage) Render() app.UI {
 		return blazar.Page().
 			Body(
 				app.P().Text("Loading..."),
+				app.P().Text("This will be shown until the item ID is loaded during the OnNav function, which will only be called after the routing is complete."),
 			)
 	}
 
 	return blazar.Page().
 		Body(
 			app.P().Text("This is item ID: "+c.itemID),
+			app.P().Text("If navigating here from a different item, the original one will remain until the new one is loaded after routing is complete."),
 			blazar.Card().
 				Body(
 					app.P().Text("ID: "+c.itemID),
