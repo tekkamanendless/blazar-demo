@@ -85,9 +85,9 @@ func (c *Layout) Render() app.UI {
 				Label("Sort 7").
 				To("/sort-7"),
 			blazar.Item().
-				Icon(tabler.IconOutlineArrowsSort).
-				Label("Sort 8").
-				To("/sort-8"),
+				Icon(tabler.IconOutlineComponents).
+				Label("Sublayout").
+				To("/sublayout"),
 		).
 		Body(c.LayoutView())
 
