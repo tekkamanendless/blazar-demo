@@ -37,15 +37,15 @@ func (c *Sublayout) Render() app.UI {
 				Label("Sublayout").
 				To("/sublayout"),
 			blazar.Item().
-				Icon(tabler.IconOutlineComponents).
+				Icon(tabler.IconOutlineFolders).
 				Label("Items").
 				To("/sublayout/items"),
 			blazar.Item().
-				Icon(tabler.IconOutlineComponents).
+				Icon(tabler.IconOutlineFolder).
 				Label("Item 1").
 				To("/sublayout/items/1"),
 			blazar.Item().
-				Icon(tabler.IconOutlineComponents).
+				Icon(tabler.IconOutlineFolder).
 				Label("Item 2").
 				To("/sublayout/items/2"),
 		).

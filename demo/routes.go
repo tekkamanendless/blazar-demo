@@ -115,7 +115,7 @@ func Routes() []router.Route {
 						{
 							Path: "/items/:item_id",
 							PathVariables: func(ctx app.Context, variables map[string]string) {
-								slog.InfoContext(ctx.Context, "SublayoutItemIDPage: PathVariables start.", "variables", variables)
+								slog.InfoContext(ctx.Context, "(routing) /items/:item_id: PathVariables start.", "variables", variables)
 
 								// Simulate an HTTP request.
 								{
@@ -128,7 +128,7 @@ func Routes() []router.Route {
 									variables["item_name"] = itemName
 								}
 
-								slog.InfoContext(ctx.Context, "SublayoutItemIDPage: PathVariables end.", "variables", variables)
+								slog.InfoContext(ctx.Context, "(routing) /items/:item_id: PathVariables end.", "variables", variables)
 							},
 							Component: func() app.Composer {
 								return &SublayoutItemIDPage{}
