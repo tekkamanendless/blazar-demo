@@ -84,6 +84,10 @@ func (c *Layout) Render() app.UI {
 				Icon(tabler.IconOutlineArrowsSort).
 				Label("Sort 7").
 				To("/sort-7"),
+			blazar.Item().
+				Icon(tabler.IconOutlineArrowsSort).
+				Label("Sort 8").
+				To("/sort-8"),
 		).
 		Body(c.LayoutView())
 
