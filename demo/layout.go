@@ -88,6 +88,10 @@ func (c *Layout) Render() app.UI {
 				Icon(tabler.IconOutlineComponents).
 				Label("Sublayout").
 				To("/sublayout"),
+			blazar.Item().
+				Icon(tabler.IconOutlineComponents).
+				Label("Sublayout 2").
+				To("/#!/sublayout"),
 		).
 		Body(c.LayoutView())
 

@@ -120,7 +120,8 @@ func main() {
 		Scripts:     []string{},
 		RawHeaders:  []string{},
 		Env: map[string]string{
-			"LOG_LEVEL": os.Getenv("LOG_LEVEL"),
+			"LOG_LEVEL":    app.Getenv("LOG_LEVEL"),
+			"BLAZAR_DEBUG": app.Getenv("BLAZAR_DEBUG"),
 		},
 	})
 	blazarApp.AddPlugin(blazarapp.DefaultPlugins()...)

@@ -136,6 +136,48 @@ func Routes() []router.Route {
 						},
 					},
 				},
+				{
+					Path: "/#!/sublayout",
+					Layout: func() router.Layout {
+						return &Sublayout{}
+					},
+					Children: []router.Route{
+						{
+							Path: "/",
+							Component: func() app.Composer {
+								return &Sublayout2IndexPage{}
+							},
+						},
+						{
+							Path: "/items",
+							Component: func() app.Composer {
+								return &Sublayout2ItemsPage{}
+							},
+						},
+						{
+							Path: "/items/:item_id",
+							PathVariables: func(ctx app.Context, variables map[string]string) {
+								slog.InfoContext(ctx.Context, "(routing) /items/:item_id: PathVariables start.", "variables", variables)
+
+								// Simulate an HTTP request.
+								{
+									time.Sleep(3 * time.Second)
+									itemNameMap := map[string]string{
+										"1": "Item 1",
+										"2": "Item 2",
+									}
+									itemName := itemNameMap[variables["item_id"]]
+									variables["item_name"] = itemName
+								}
+
+								slog.InfoContext(ctx.Context, "(routing) /items/:item_id: PathVariables end.", "variables", variables)
+							},
+							Component: func() app.Composer {
+								return &Sublayout2ItemIDPage{}
+							},
+						},
+					},
+				},
 			},
 		},
 	}
