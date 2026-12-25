@@ -114,9 +114,9 @@ func main() {
 	router.Register(ctx, demo.Routes()...)
 
 	blazarApp := blazarapp.NewApp(blazarapp.Config{
-		Name:        "Shared Contacts for Google Workspace",
-		Description: "Shared Contacts for Google Workspace",
-		Title:       "Shared Contacts for Google Workspace",
+		Name:        "Blazar Demo",
+		Description: "Blazar Demo",
+		Title:       "Blazar Demo",
 		Scripts:     []string{},
 		RawHeaders:  []string{},
 		Env: map[string]string{
