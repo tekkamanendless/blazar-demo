@@ -3,9 +3,9 @@ module github.com/tekkamanendless/blazar-demo
 go 1.27.4
 
 require (
-	github.com/go-app-blazar/blazar v0.7.3
+	github.com/go-app-blazar/blazar v0.7.16
 	github.com/go-app-blazar/googleoauthjs v0.1.1
-	github.com/go-app-blazar/router v0.2.3
+	github.com/go-app-blazar/router v0.3.1
 	github.com/go-app-blazar/tabler-font v0.1.2
 	github.com/joho/godotenv v1.5.1
 	github.com/lmittmann/tint v1.2.1
